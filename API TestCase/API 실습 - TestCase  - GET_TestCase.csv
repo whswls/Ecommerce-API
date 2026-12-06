@@ -1,0 +1,22 @@
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,TC ID,1 Depths,2 Depths,3 Depths,Method,Endpoint,기대 결과,실제 결과,Pass/Fail,Comment
+,API-001,Products,상품 조회,전체상품 조회,GET,/products,200,200,Pass,
+,API-002,,,단일상품 조회,GET,/products/1,200,200,Pass,
+,API-003,,,미존재 상품 조회,GET,/products/9999999999,404 Not Found,404 Not Found,Pass,
+,API-004,,,음수 ID 조회,GET,/products/-1,404 Not Found,404 Not Found,Pass,
+,API-005,,,문자열 ID 조회,GET,/products/asd,404 Not Found,404 Not Found,Pass,
+,API-006,,,특수문자 ID 조회,GET,/products/@!%,404 Not Found,520 Unknown,Fail,표준 HTTP 상태 코드가 아닌 Coludflare에서 사용하는 오류 코드
+,API-007,,,소수점 ID 조회,GET,/products/1.34,404 Not Found,404 Not Found,Pass,
+,API-008,,,상품 ID 0 조회,GET,/products/0,404 Not Found,404 Not Found,Pass,
+,API-009,,,상품 N개 조회,GET,/products?limit=3,200,200,Pass,
+,API-010,,,음수 개수 조회,GET,/products?limit=-1,404 Not Found,400 Bad Request,Fail,존재하지 않는 리소스에 대한 요청이 아닌 쿼리 파라미터의 유효하지 않은 입력값에 대한 요청이므로 400 에러 응답으로 판단됨
+,API-011,,,문자열 개수 조회,GET,/products?limit=asd,400 Bad Request,400 Bad Request,Pass,
+,API-012,,,상품 수 초과 입력,GET,/products?limit=999999,200,200,Pass,"total 194
+> 조회 가능한 상품 응답"
+,API-013,,,음수 skip 입력,GET,/products?skip=-1,400 Bad Request,400 Bad Request,Pass,
+,API-014,,,중복 파라미터 입력,GET,/products?limit=3&limit=7,404 Not Found,404 Not Found,Pass,
+,API-015,,,빈 파라미터 입력,GET,/products?limit=,400 Bad Request,200,Fail,서버가 빈 값을 기본값 적용으로 처리했을 가능성
